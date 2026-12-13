@@ -2,6 +2,11 @@
 
 Implementación completa del clásico **Arcade Volleyball** en lenguaje ensamblador **Intel 8086**, diseñado para ensamblarse con **MASM 5.00** y ejecutarse en **DOSBox 0.74-3** utilizando únicamente servicios de la BIOS (`INT 10h` / `INT 21h`) y acceso directo a hardware de E/S (teclado, PIC 8259A, PIT 8253/8254 y PPI 8255).
 
+## Jugar ahora en el navegador (sin instalar DOSBox)
+
+Haz clic en el siguiente enlace para ejecutar el juego directamente online con sonido:
+**[Jugar Arcade Volleyball en línea](https://edisonmc13.github.io/arcade-volleyball-8086/)**
+
 ## Características Principales
 
 - **Gráficos CGA 320×200 (4 colores, Modo `04h`):** Renderizado píxel a píxel mediante `INT 10h / AH=0Ch`, sprites detallados con transparencia (`SI`) y texto a color en menús y marcadores (`INT 10h / AH=0Eh`).
