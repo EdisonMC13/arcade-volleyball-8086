@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arcade Volleyball - 8086 Assembly</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0d0d12;
+      color: #f0f0f0;
+      font-family: "Courier New", monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    h1 {
+      margin: 0;
+      color: #55ffff;
+      font-size: 1.6rem;
+      letter-spacing: 2px;
+    }
+    .dosbox-container {
+      width: 640px;
+      height: 400px;
+      border: 2px solid #ff55ff;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .dosbox-container > .dosbox-overlay {
+      background: #000;
+    }
+    canvas {
+      width: 640px !important;
+      height: 400px !important;
+      image-rendering: pixelated;
+    }
+    #start-btn {
+      padding: 12px 26px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: #0d0d12;
+      background: #55ffff;
+      border: none;
+      cursor: pointer;
+    }
+    #start-btn:hover {
+      background: #ff55ff;
+      color: #fff;
+    }
+    .controls {
+      font-size: 0.9rem;
+      text-align: center;
+      line-height: 1.6;
+      color: #ccc;
+    }
+    .p1 { color: #55ffff; }
+    .p2 { color: #ff55ff; }
+  </style>
+  <script src="https://js-dos.com/6.22/current/js-dos.js"></script>
+</head>
+<body>
+  <h1>=== ARCADE VOLLEYBALL (8086) ===</h1>
+
+  <div class="dosbox-container" id="container">
+    <button id="start-btn">INICIAR JUEGO (CON SONIDO)</button>
+    <canvas id="jsdos" style="display:none;"></canvas>
+  </div>
+
+  <div class="controls">
+    <div><strong>Menús:</strong> Flechas ↑ / ↓ y Enter | <strong>ESC:</strong> Volver al menú</div>
+    <div><span class="p1"><strong>Jugador 1:</strong> Z (Izq) · X (Salto) · C (Der)</span> &nbsp;|&nbsp; <span class="p2"><strong>Jugador 2:</strong> ← · ↑ · →</span></div>
+  </div>
+
+  <script>
+    // Evitar que las flechas desplacen la pagina al jugar
+    window.addEventListener("keydown", function (e) {
+      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) {
+        e.preventDefault();
+      }
+    });
+
+    const startBtn = document.getElementById("start-btn");
+    const canvas = document.getElementById("jsdos");
+
+    startBtn.addEventListener("click", function () {
+      startBtn.style.display = "none";
+      canvas.style.display = "block";
+
+      Dos(canvas, {
+        wdosboxUrl: "https://js-dos.com/6.22/current/wdosbox.js",
+        cycles: 9000
+      }).ready(function (fs, main) {
+        fs.extract("pong.zip").then(function () {
+          main(["-c", "cycles 9000", "-c", "PONG.EXE"]);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
