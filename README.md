@@ -36,3 +36,15 @@ Haz clic en el siguiente enlace para ejecutar el juego directamente online con s
    ```bat
    mount c C:\ruta\a\tu\carpeta
    c:
+   ```
+2. Ensambla, enlaza y ejecuta (o ejecuta directamente `pong` usando el `PONG.EXE` incluido):
+   ```bat
+   masm /a pong.asm;
+   link pong.obj;
+   pong
+   ```
+   *(Recomendación en DOSBox: presiona `Ctrl + F12` hasta ~8000–10000 cycles para un dibujado fluido; la velocidad del juego se mantiene constante gracias a `INT 21h / 2Ch`).*
+
+## Video de Demostración
+
+- **[Ver video de demostración en YouTube](https://www.youtube.com/watch?v=_ihlk727bXU)**
